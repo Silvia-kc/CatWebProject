@@ -1,0 +1,32 @@
+﻿@model IEnumerable<CatProjectData.Entities.Cat>
+
+<h2 class="p-3 mb-3 text-white" style="background:#CFB79D;">Cats</h2>
+
+<a href="/Cat/Create" class="btn btn-primary mb-3">Add Cat</a>
+
+<table class="table table-bordered table-striped shadow">
+    <thead class="table-info">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>ImageURL</th>
+            <th>Breed</th>
+            <th style="width:150px;"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cat in Model)
+        {
+            <tr>
+                <td>@cat.Name</td>
+                <td>@cat.Age</td>
+                <td><img src="@cat.ImageURL" /></td>
+                <td>@cat.Breed?.Title</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="/Cat/Edit/@cat.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" href="/Cat/Delete/@cat.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

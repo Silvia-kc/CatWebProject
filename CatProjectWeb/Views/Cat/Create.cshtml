@@ -1,0 +1,30 @@
+﻿@model CatProjectData.Entities.Cat
+
+<h2 class="p-3" style="background:#F0DCA8">Add Cat</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Age" class="form-label">Age</label>
+        <input asp-for="Age" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ImageURL" class="form-label">ImageURL</label>
+        <input asp-for="ImageURL" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="BreedId" class="form-label">Breed</label>
+        <select asp-for="BreedId"
+                asp-items="ViewBag.Breeds"
+                class="form-select">
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+</form>
